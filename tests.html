@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AptiGen – generator self-test</title>
+<style>body{font:15px system-ui;margin:2rem auto;max-width:900px;padding:0 1rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd;padding:.3rem .6rem;text-align:left}.ok{color:#15803d}.bad{color:#c62828;font-weight:700}</style></head>
+<body><h1>Generator self-test</h1><p>Generates questions for every topic at every level and checks structure, uniqueness of options, and that the answer index is valid.</p>
+<button id="run">Run test (40 per topic × level)</button><p id="sum"></p><table id="t"></table>
+<script src="../js/utils.js"></script><script src="../js/topics.js"></script><script src="../js/gen-quant.js"></script><script src="../js/gen-logical.js"></script><script src="../js/gen-verbal.js"></script><script src="../js/gen-di.js"></script><script src="../js/engine.js"></script>
+<script>
+document.getElementById('run').onclick=()=>{const N=40;let rows='<tr><th>Topic</th><th>Easy</th><th>Medium</th><th>Hard</th></tr>',bad=0;
+for(const t of APQ.ALL_TOPICS){rows+=`<tr><td>${t.name}</td>`;for(let d=0;d<3;d++){let ok=0,u=new Set();for(let i=0;i<N;i++){const q=APQ.genOne(t.id,d);if(q&&APQ.validate(q)){ok++;u.add(APQ.qKey(q));}}
+if(ok<N)bad++;rows+=`<td class="${ok===N?'ok':'bad'}">${ok}/${N} valid · ${u.size} unique</td>`}rows+='</tr>'}
+document.getElementById('t').innerHTML=rows;document.getElementById('sum').innerHTML=bad?`<b class="bad">${bad} combinations had failures</b>`:'<b class="ok">All topics × levels passed.</b>'};
+</script></body></html>
