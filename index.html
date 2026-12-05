@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AptiGen – AI-Powered Aptitude Question Generator</title>
+<meta name="description" content="Practice aptitude with unlimited, randomised questions on 60 topics – quantitative, logical, verbal and data interpretation. Works offline; optional AI.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" id="topbar">
+  <a class="brand" href="#home" aria-label="AptiGen home"><span class="logo">A</span><span>Apti<b>Gen</b></span></a>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+    <a href="#practice" data-nav="practice">Practice</a>
+    <a href="#formulas" data-nav="formulas">Formulas</a>
+    <a href="#bookmarks" data-nav="bookmarks">Bookmarks</a>
+    <a href="#history" data-nav="history">History</a>
+    <a href="#ai-setup" data-nav="ai-setup">AI &amp; Settings</a>
+  </nav>
+  <button class="icon-btn" id="themeBtn" aria-label="Switch light/dark theme" title="Switch theme">🌓</button>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= HOME ================= -->
+<section class="view" id="view-home">
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="pill">100% frontend · works offline · optional AI</span>
+      <h1>Practice aptitude with a question set that’s <em>never the same twice</em>.</h1>
+      <p class="lead">Pick a topic, level and length – AptiGen builds fresh questions with computed answers and step‑by‑step explanations. Prepare for placements, bank exams and competitive tests.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="#practice">Start practising</a>
+        <a class="btn btn-ghost btn-lg" href="#dashboard">Open dashboard</a>
+      </div>
+      <ul class="hero-stats">
+        <li><b>60</b><span>topics</span></li><li><b>4</b><span>categories</span></li><li><b>3</b><span>difficulty levels</span></li><li><b>∞</b><span>unique questions</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="float-card fc1"><small>Quantitative · Medium</small><p>A train 150 m long crosses a pole in 10 s. Speed?</p><div class="opt-row"><i>45 km/h</i><i class="on">54 km/h</i><i>60 km/h</i></div></div>
+      <div class="float-card fc2"><small>Logical · Hard</small><p>2, 6, 14, 30, ?</p><div class="opt-row"><i>58</i><i class="on">62</i><i>64</i></div></div>
+      <div class="float-card fc3"><div class="ring"><span>86%</span></div><small>Accuracy</small></div>
+    </div>
+  </div>
+  <h2 class="sec-title">Four categories, sixty topics</h2>
+  <div class="grid cat-grid" id="homeCats"></div>
+  <h2 class="sec-title">Built for serious practice</h2>
+  <div class="grid feat-grid">
+    <article class="card feat"><span class="ficon">🎲</span><h3>Randomised, validated questions</h3><p>Numbers are generated on the fly and every answer is computed in code, then validated before it is shown.</p></article>
+    <article class="card feat"><span class="ficon">⏱️</span><h3>Real exam interface</h3><p>One question at a time, navigation palette, review marking, countdown timer and submit confirmation.</p></article>
+    <article class="card feat"><span class="ficon">📈</span><h3>Performance analysis</h3><p>Score, accuracy, time taken, topic-wise breakdown, detailed explanations and formulas for each question.</p></article>
+    <article class="card feat"><span class="ficon">🔁</span><h3>Fix your weak spots</h3><p>Mistakes are saved automatically so you can re-practise them. Bookmark tough questions for later.</p></article>
+    <article class="card feat"><span class="ficon">📄</span><h3>PDF export</h3><p>Download any generated set as a question paper with an answer key and full explanations.</p></article>
+    <article class="card feat"><span class="ficon">🤖</span><h3>Optional AI mode</h3><p>Bring your own API key for AI-written questions. Without a key, the built-in generator keeps working offline.</p></article>
+  </div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="view" id="view-dashboard" hidden>
+  <div class="dash-head">
+    <div><h1 id="welcome">Welcome back 👋</h1><p class="muted">Here’s your practice snapshot.</p></div>
+    <button class="btn btn-primary btn-lg" id="quickPractice">⚡ Quick practice (10 mixed)</button>
+  </div>
+  <div id="resumeBox"></div>
+  <div class="grid stat-grid" id="statGrid"></div>
+  <div class="grid two">
+    <article class="card" id="dailyCard"></article>
+    <article class="card"><h3>Accuracy trend</h3><div id="trend"></div></article>
+  </div>
+  <div class="grid two">
+    <article class="card"><div class="card-head"><h3>Recent results</h3><a href="#history">View all</a></div><div id="recent"></div></article>
+    <article class="card"><h3>Shortcuts</h3><div class="shortcut-list" id="shortcuts"></div></article>
+  </div>
+  <h2 class="sec-title">Categories</h2>
+  <div class="grid cat-grid" id="dashCats"></div>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<section class="view" id="view-practice" hidden>
+  <h1>Practice</h1>
+  <div class="tabs" role="tablist" id="modeTabs">
+    <button role="tab" data-mode="topic" class="on">Topic-wise</button>
+    <button role="tab" data-mode="random">Random</button>
+    <button role="tab" data-mode="mock">Mock test</button>
+    <button role="tab" data-mode="mistakes">Review mistakes</button>
+    <button role="tab" data-mode="daily">Daily challenge</button>
+  </div>
+  <div class="split">
+    <form class="card form" id="genForm" autocomplete="off">
+      <p class="muted" id="modeHelp"></p>
+      <div class="field" id="fSearch"><label for="topicSearch">Search topics</label>
+        <input type="search" id="topicSearch" placeholder="e.g. percentage, syllogism, idioms…"><div class="search-res" id="searchRes" hidden></div></div>
+      <div class="row2">
+        <div class="field" id="fCat"><label for="selCat">Main category</label><select id="selCat"></select></div>
+        <div class="field" id="fTopic"><label for="selTopic">Topic</label><select id="selTopic"></select></div>
+      </div>
+      <div class="field" id="fLevel"><label>Difficulty</label>
+        <div class="seg" id="segLevel" role="radiogroup"><button type="button" data-v="easy">Easy</button><button type="button" data-v="medium" class="on">Medium</button><button type="button" data-v="hard">Hard</button><button type="button" data-v="mixed">Mixed</button></div></div>
+      <div class="row2">
+        <div class="field" id="fCount"><label for="selCount">Number of questions</label><select id="selCount"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div>
+        <div class="field" id="fMock" hidden><label for="selMock">Mock test size</label><select id="selMock"><option value="30">Mini mock – 30 questions</option><option value="60">Full mock – 60 questions</option></select></div>
+        <div class="field" id="fTimer"><label for="selTimer">Timer</label><select id="selTimer"><option value="auto" selected>Auto (1 min / question)</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="0">No time limit</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Question source</label>
+          <div class="seg" id="segSource"><button type="button" data-v="builtin" class="on">Built-in (offline)</button><button type="button" data-v="ai">AI</button></div>
+          <small class="muted" id="aiHint"></small></div>
+        <div class="field"><label class="check"><input type="checkbox" id="chkNeg"> Negative marking (−0.25 per wrong answer)</label></div>
+      </div>
+      <button class="btn btn-primary btn-xl" id="genBtn" type="submit">✨ Generate Questions</button>
+      <div class="status" id="genStatus" role="status" aria-live="polite"></div>
+    </form>
+    <aside class="card ready" id="readyCard" hidden></aside>
+  </div>
+</section>
+
+<!-- ================= TEST ================= -->
+<section class="view" id="view-test" hidden>
+  <div class="test-bar">
+    <div><b id="tTitle">Practice test</b><div class="muted" id="tSub"></div></div>
+    <div class="timer" id="timer" aria-live="off">00:00</div>
+    <button class="btn btn-primary" id="submitTop">Submit test</button>
+  </div>
+  <div class="progress"><i id="tProg"></i></div>
+  <div class="test-grid">
+    <article class="card qcard" id="qcard"></article>
+    <aside class="card palette-card">
+      <h3>Questions</h3>
+      <div class="palette" id="palette"></div>
+      <ul class="legend"><li><i class="p-ans"></i>Answered</li><li><i class="p-mark"></i>Marked</li><li><i class="p-none"></i>Not answered</li><li><i class="p-cur"></i>Current</li></ul>
+      <div class="muted" id="paletteStats"></div>
+      <button class="btn btn-primary btn-block" id="submitSide">Submit test</button>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section class="view" id="view-results" hidden>
+  <div id="resultTop"></div>
+  <div class="card" style="margin-top:1rem"><div class="card-head"><h3>Answer review</h3>
+    <div class="tabs small" id="reviewTabs"><button data-f="all" class="on">All</button><button data-f="correct">Correct</button><button data-f="wrong">Wrong</button><button data-f="skipped">Unanswered</button></div></div>
+    <div id="reviewList"></div></div>
+</section>
+
+<!-- ================= FORMULAS ================= -->
+<section class="view" id="view-formulas" hidden>
+  <h1>Formula reference</h1>
+  <div class="toolbar"><input type="search" id="formulaSearch" placeholder="Search formulas or topics…" aria-label="Search formulas"><div class="tabs small" id="formulaTabs"></div></div>
+  <div id="formulaList" class="formula-grid"></div>
+</section>
+
+<!-- ================= BOOKMARKS ================= -->
+<section class="view" id="view-bookmarks" hidden>
+  <div class="dash-head"><div><h1>Bookmarks</h1><p class="muted">Questions you saved to revisit.</p></div>
+  <div class="cta-row"><button class="btn btn-primary" id="practiceBm">Practise bookmarks</button><button class="btn btn-ghost" id="pdfBm">Export PDF</button></div></div>
+  <div id="bmList"></div>
+</section>
+
+<!-- ================= HISTORY ================= -->
+<section class="view" id="view-history" hidden>
+  <div class="dash-head"><div><h1>Practice history</h1><p class="muted">Saved in this browser using LocalStorage.</p></div><button class="btn btn-ghost" id="clearHist">Clear history</button></div>
+  <div class="card"><h3>Accuracy over your last tests</h3><div id="histTrend"></div></div>
+  <div class="card tbl-wrap" style="margin-top:1rem"><table class="di-table" id="histTable"></table></div>
+</section>
+
+<!-- ================= AI & SETTINGS ================= -->
+<section class="view" id="view-ai-setup" hidden>
+  <h1>AI &amp; Settings</h1>
+  <div class="grid two">
+    <article class="card form">
+      <h3>Optional AI question generation</h3>
+      <div class="notice"><b>You can ignore this whole box.</b> AptiGen already generates unlimited questions on its own, offline. This is only for people who have an account with an AI company and want AI-written questions as an extra. <b>Provider</b> = which company’s AI (OpenAI/ChatGPT-style or Anthropic/Claude). <b>API key</b> = your password for that service (from its website). <b>Model</b> and <b>Endpoint URL</b> = advanced; leave blank for defaults.</div>
+      <div class="notice warn"><b>Security notice.</b> A key placed in frontend JavaScript is visible to anyone using this page (and to browser extensions). Use a restricted, low‑limit key for personal practice only. For production, send requests through your own backend or a secure proxy so the key never reaches the browser.</div>
+      <div class="field"><label for="aiProvider">Provider</label><select id="aiProvider"><option value="openai">OpenAI-compatible (chat completions)</option><option value="anthropic">Anthropic (Messages API)</option></select></div>
+      <div class="field"><label for="aiKey">API key</label><input type="password" id="aiKey" placeholder="Paste your key (kept for this tab only)" autocomplete="off"></div>
+      <div class="row2"><div class="field"><label for="aiModel">Model (optional)</label><input id="aiModel" placeholder="gpt-4o-mini / claude-sonnet-5-5"></div>
+      <div class="field"><label for="aiUrl">Endpoint URL (optional)</label><input id="aiUrl" placeholder="https://api.openai.com/v1/chat/completions"></div></div>
+      <label class="check"><input type="checkbox" id="aiRemember"> Remember the key in this browser’s LocalStorage (not recommended)</label>
+      <div class="cta-row"><button class="btn btn-primary" id="aiSave">Save</button><button class="btn btn-ghost" id="aiTest">Test connection</button></div>
+      <div class="status" id="aiStatus" role="status"></div>
+      <p class="muted">AI answers for numerical topics must include a computation that is re-evaluated here; questions that fail validation are discarded and replaced by built-in ones.</p>
+    </article>
+    <article class="card form">
+      <h3>Preferences &amp; data</h3>
+      <label class="check"><input type="checkbox" id="setNeg"> Default to negative marking (−0.25)</label>
+      <div class="field"><label>Theme</label><div class="seg" id="segTheme"><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div></div>
+      <hr>
+      <div class="cta-row"><button class="btn btn-ghost" id="clrMist">Clear saved mistakes</button><button class="btn btn-ghost" id="clrBm">Clear bookmarks</button><button class="btn btn-danger" id="clrAll">Reset all data</button></div>
+      <p class="muted">Your history, bookmarks and mistakes never leave your browser.</p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><span>AptiGen · frontend-only aptitude practice</span><a href="#practice">Practice</a><a href="#formulas">Formulas</a><a href="#ai-setup">AI &amp; Settings</a></footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="modal-box"><h3 id="mTitle"></h3><div id="mBody"></div><div class="cta-row" id="mBtns"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="js/utils.js"></script>
+<script src="js/topics.js"></script>
+<script src="js/gen-quant.js"></script>
+<script src="js/gen-logical.js"></script>
+<script src="js/gen-verbal.js"></script>
+<script src="js/gen-di.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/test.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
